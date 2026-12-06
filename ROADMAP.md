@@ -19,7 +19,6 @@ contributions on any of these are welcome.
 
 ## Next
 
-- 🔜 **`pip install prism-insights`** on PyPI
 - 🔜 **Export**: CSV / JSON / Markdown reports out of the box
 - 🔜 **Peak detection** in the time-series lens — spot content breaking out early
 - 🔜 Test coverage to 80%+ on `store` / `compliance` / `analysis`, with a coverage badge

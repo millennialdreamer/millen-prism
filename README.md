@@ -150,7 +150,7 @@ ins = prism.analyze("bilibili", limit=15)     # zero-login; or analyze("xhs", ch
 ins.collect_rate_ranking(top=5)               # ranked by save-rate — the core signal
 ```
 
-> `pip install prism-insights` — coming to PyPI.
+> No clone needed: `pip install git+https://github.com/millennialdreamer/millen-prism`
 
 ## Bring your own data
 

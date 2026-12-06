@@ -80,7 +80,7 @@ type). Treat findings from fewer than ~30 posts as anecdotes, not patterns.
 
 ## 2. Bring your own data (no fetching needed)
 
-Install from source (not on PyPI yet):
+Install from source:
 
 ```bash
 git clone https://github.com/millennialdreamer/millen-prism.git && cd millen-prism
