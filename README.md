@@ -1,9 +1,10 @@
-# millen-prism
-
 <p align="center">
   <img src="docs/assets/social-preview.png" alt="Prism — the analysis layer for social content. Ranks by save-rate, not likes." width="840">
 </p>
 
+<p align="center"><b>English</b> · <a href="./README_zh.md">中文</a></p>
+
+# millen-prism
 
 > **One content stream in, multidimensional insights out.**
 
@@ -32,8 +33,6 @@ turning raw pulls into structured, comparable, exportable insight. Prism is that
   ([see below](#bring-your-own-data)).
 - **Why not a SaaS tool?** Listening suites are closed, siloed per platform and priced for
   brands. Prism is open, cross-platform under *one* schema, and fully self-hostable.
-
-> 🇨🇳 中文文档见 [README_zh.md](./README_zh.md)
 
 ---
 
