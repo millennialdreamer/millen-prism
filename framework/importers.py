@@ -3,12 +3,12 @@
 importers.py — Bring your own data.
 
 The adapters are one way to fill the schema; they are not the only way. If you
-already have rows — a MediaCrawler export, a CSV a colleague sent you, whatever —
+already have rows — a saved search result, a CSV a colleague sent you, whatever —
 this module maps them onto the same 5 tables the adapters write to, so the entire
 analysis layer works on them unchanged.
 
-    from framework.importers import import_csv, PRESETS
-    n = import_csv(store, "xhs_notes.csv", platform="xhs", preset="mediacrawler_xhs")
+    from framework.importers import import_json, PRESETS
+    n = import_json(store, "search_result.json", platform="xhs", preset="xiaohongshu_mcp")
 
 If your columns don't match a preset, pass an explicit mapping instead:
 
@@ -60,9 +60,10 @@ class FieldMap:
 
 # Presets are only added for formats whose field names have been read off the
 # producing code, not guessed:
-#   * MediaCrawler — store/xhs/_store_impl.py and store/bilibili/__init__.py.
-#     Since July 2026 it stores an anonymized `creator_hash` instead of the raw
-#     user id; older exports still carry `user_id`, so both are accepted.
+#   * MediaCrawler (existing exports only) — the project was discontinued and its
+#     source deleted in December 2026, so this format no longer changes. Exports
+#     from July 2026 on carry an anonymized `creator_hash` instead of the raw user
+#     id; older ones carry `user_id`. Both are accepted.
 #   * xiaohongshu-mcp (github.com/xpzouying/xiaohongshu-mcp) — the Feed and
 #     FeedDetail structs in xiaohongshu/types.go. One preset covers both the
 #     search/list results (`noteCard.*`) and a single note's detail.

@@ -29,8 +29,8 @@ turning raw pulls into structured, comparable, exportable insight. Prism is that
 - **Built for** technical operators, indie developers and small data teams who want to *own*
   their data, not rent a black-box dashboard.
 - **Bring your own data.** Prism speaks a universal 5-table schema — use the built-in adapters,
-  a [MediaCrawler](https://github.com/NanmiCoder/MediaCrawler) export, or any source you like
-  ([see below](#bring-your-own-data)).
+  a saved [xiaohongshu-mcp](https://github.com/xpzouying/xiaohongshu-mcp) result, a CSV, or any
+  source you like ([see below](#bring-your-own-data)).
 - **Why not a SaaS tool?** Listening suites are closed, siloed per platform and priced for
   brands. Prism is open, cross-platform under *one* schema, and fully self-hostable.
 
@@ -40,12 +40,12 @@ turning raw pulls into structured, comparable, exportable insight. Prism is that
 
 A crawler hands you 100k posts. Prism tells you **which 3 kinds are worth your time**.
 
-|                                              | MediaCrawler | Scrapy | **Prism** |
-| -------------------------------------------- | :----------: | :----: | :-------: |
-| Scrapes content                              |      ✓       |  DIY   |     ✓     |
-| Unified cross-platform schema                |      ✗       |   ✗    |   **✓**   |
-| Built-in analysis (quant/sentiment/forecast) |      ✗       |   ✗    |   **✓**   |
-| Compliance (anonymize + rate-limit) default  |      ✗       |   ✗    |   **✓**   |
+|                                              | Scrapy | **Prism** |
+| -------------------------------------------- | :----: | :-------: |
+| Fetches content                              |  DIY   |     ✓     |
+| Unified cross-platform schema                |   ✗    |   **✓**   |
+| Built-in analysis (quant/sentiment/forecast) |   ✗    |   **✓**   |
+| Compliance (anonymize + rate-limit) default  |   ✗    |   **✓**   |
 
 ## The collect-rate signal
 
@@ -154,27 +154,30 @@ ins.collect_rate_ranking(top=5)               # ranked by save-rate — the core
 ## Bring your own data
 
 The adapters are one way to fill the schema, not the only one. If you already have
-rows — a MediaCrawler export, a CSV from a colleague, your own scraper's output —
-import them and the entire analysis layer works on them unchanged:
+rows — a saved search result, a CSV from a colleague, your own scraper's output —
+import them and the entire analysis layer works on them unchanged.
+
+For example, save a `search_feeds` / `list_feeds` response from
+[xiaohongshu-mcp](https://github.com/xpzouying/xiaohongshu-mcp), or a single note's detail,
+as JSON and import it as-is:
 
 ```python
 from framework.store import Store
-from framework.importers import import_csv
+from framework.importers import import_json
 
 store = Store("research.db")
-import_csv(store, "xhs_notes.csv", platform="xhs", preset="mediacrawler_xhs")
-# {'items': 1204, 'metrics': 4816, 'texts': 1180, 'entities': 87, 'skipped': 0}
+import_json(store, "search_result.json", platform="xhs", preset="xiaohongshu_mcp")
+# {'items': 3, 'metrics': 12, 'texts': 0, 'entities': 3, 'skipped': 0}  (a file with three notes)
 ```
 
-Presets ship for MediaCrawler's Xiaohongshu and Bilibili exports (`mediacrawler_xhs`,
-`mediacrawler_bilibili` — both the current anonymized `creator_hash` format and older
-`user_id` exports), and for [xiaohongshu-mcp](https://github.com/xpzouying/xiaohongshu-mcp)
-results (`xiaohongshu_mcp`): save a `search_feeds` / `list_feeds` response, or a single
-note's detail, as JSON and import it as-is:
+Still have CSV exports from MediaCrawler? It was
+[discontinued in December 2026](https://github.com/NanmiCoder/MediaCrawler) and its source code
+deleted, but files you already exported still import (Xiaohongshu and Bilibili, both the
+`creator_hash` format and older `user_id` exports):
 
 ```python
-from framework.importers import import_json
-import_json(store, "search_result.json", platform="xhs", preset="xiaohongshu_mcp")
+from framework.importers import import_csv
+import_csv(store, "xhs_notes.csv", platform="xhs", preset="mediacrawler_xhs")   # or mediacrawler_bilibili
 ```
 
 For anything else, describe your columns once (`"a|b"` tries a fallback column,

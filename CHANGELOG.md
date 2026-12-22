@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Docs: MediaCrawler was discontinued in December 2026 and its source code deleted, so it is no longer presented as a data source. The import examples now lead with xiaohongshu-mcp. The `mediacrawler_xhs` and `mediacrawler_bilibili` presets stay for files people have already exported.
+
 ## [0.6.0] - 2026-12-05
 
 ### Added

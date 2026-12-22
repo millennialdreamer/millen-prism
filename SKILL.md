@@ -1,6 +1,6 @@
 ---
 name: millen-prism
-description: "Method-first content research for social posts: rank by collect-rate (saves ÷ likes) instead of likes, then read percentiles, concentration (HHI + head/mid/tail), image-vs-video and Bilibili coin rate. Works by hand on any spreadsheet, in the user's own code, or with the optional Prism toolkit (importers for MediaCrawler / xiaohongshu-mcp / CSV / JSON, optional live adapters for Xiaohongshu, Bilibili, Douyin, Kuaishou). Use when the user wants to 'research a content niche / competitors / topics', 'analyze Xiaohongshu or Bilibili data', 'find what makes posts get saved', 'collect-rate analysis', or 'compare creators / UP hosts'."
+description: "Method-first content research for social posts: rank by collect-rate (saves ÷ likes) instead of likes, then read percentiles, concentration (HHI + head/mid/tail), image-vs-video and Bilibili coin rate. Works by hand on any spreadsheet, in the user's own code, or with the optional Prism toolkit (importers for xiaohongshu-mcp results / CSV / JSON, optional live adapters for Xiaohongshu, Bilibili, Douyin, Kuaishou). Use when the user wants to 'research a content niche / competitors / topics', 'analyze Xiaohongshu or Bilibili data', 'find what makes posts get saved', 'collect-rate analysis', or 'compare creators / UP hosts'."
 user-invocable: true
 argument-hint: "<data file / platform (xhs, bilibili, douyin, kuaishou) / research topic>"
 allowed-tools: Bash, Read, Write, Edit
@@ -88,17 +88,19 @@ pip install -e .        # provides the `prism` command and the `framework` packa
 prism demo              # offline: runs the lenses on bundled anonymized data
 ```
 
-Import rows the user already has — a MediaCrawler export, a saved xiaohongshu-mcp
-`search_feeds` / `list_feeds` / note-detail JSON, a CSV, their own scraper's output:
+Import rows the user already has — a saved xiaohongshu-mcp `search_feeds` / `list_feeds` /
+note-detail JSON, a CSV, their own scraper's output. Old MediaCrawler exports still import too, but
+that project was discontinued in December 2026 and its source deleted: never tell the user to install it
+or look for a copy.
 
 ```python
 from framework.store import Store
 from framework.importers import import_csv, import_json, import_rows, FieldMap, PRESETS
 
 store = Store("research.db")
-import_csv(store, "xhs_notes.csv", platform="xhs", preset="mediacrawler_xhs")
 import_json(store, "search_result.json", platform="xhs", preset="xiaohongshu_mcp")
-# presets: mediacrawler_xhs, mediacrawler_bilibili, xiaohongshu_mcp  (see PRESETS)
+import_csv(store, "old_export.csv", platform="xhs", preset="mediacrawler_xhs")   # existing exports only
+# presets: xiaohongshu_mcp, mediacrawler_xhs, mediacrawler_bilibili  (see PRESETS)
 
 # any other columns: describe them once. "a|b" = try a, then b; "a.b" = nested JSON
 import_rows(store, rows, platform="my_platform", mapping=FieldMap(
